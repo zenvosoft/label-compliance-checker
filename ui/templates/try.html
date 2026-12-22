@@ -1,0 +1,12 @@
+{{define "content"}}
+<h1>Quick comparison</h1>
+<p>Compare a text with a specification. Nothing is stored.</p>
+{{if .D.Done}}<section class="card"><h2>{{if .D.Outcome.Findings}}{{len .D.Outcome.Findings}} findings, {{.D.Outcome.Blocks}} blocking{{else}}No findings{{end}}</h2>
+{{template "marked" .D.Segments}}
+{{range .D.Outcome.Findings}}<div class="finding"><p>{{template "kind" .}} {{if .Statement}}<strong>{{.Statement}}</strong> {{badge "muted" .Language}}{{end}}</p>{{template "diff" .}}</div>{{end}}</section>{{end}}
+<form method="post" enctype="multipart/form-data" class="card">{{csrf $}}{{formerror .D.F}}
+{{choose .D.F "spec_id" "Specification" .D.Specs "required"}}
+{{textarea .D.F "text" "Text of the label" "class=huge"}}
+<div class="field"><label for="f-file">Or a text file or Word document</label><input id="f-file" type="file" name="file" accept=".txt,.docx,text/plain"></div>
+<button type="submit">Compare</button></form>
+{{end}}

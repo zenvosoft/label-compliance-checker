@@ -1,0 +1,8 @@
+{{define "content"}}
+<h1>{{if .D.New}}Add artwork{{else}}Edit artwork{{end}}</h1>
+<form method="post" class="card">{{csrf $}}{{formerror .D.F}}
+<div class="form-grid">{{input .D.F "code" "Code" "text" "required" "maxlength=40"}}{{input .D.F "name" "Name" "text" "required" "maxlength=120"}}{{choose .D.F "spec_id" "Specification" .D.Options "required"}}</div>
+<p class="hint">One artwork is one printed component, such as a carton, a leaflet or a label. It must carry all mandatory statements of the specification. Add a separate specification for components with less text.</p>
+{{if not .D.New}}{{checkbox .D.F "active" "Active"}}{{end}}
+<div class="actions"><button type="submit">Save</button><a class="button ghost" href="{{.D.Back}}">Cancel</a></div></form>
+{{end}}

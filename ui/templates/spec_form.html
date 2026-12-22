@@ -1,0 +1,9 @@
+{{define "content"}}
+<h1>{{if .D.New}}Add specification{{else}}Edit specification{{end}}</h1>
+<form method="post" class="card">{{csrf $}}{{formerror .D.F}}
+<div class="form-grid">{{input .D.F "product" "Product code" "text" "required" "maxlength=40"}}{{input .D.F "name" "Name" "text" "required" "maxlength=120"}}{{choose .D.F "market_id" "Market" .D.Options "required"}}{{if .D.New}}{{choose .D.F "copy_from" "Copy statements and visual points from" .D.More}}{{end}}</div>
+{{textarea .D.F "fields" "Product data, one per line" "placeholder=net_quantity = 250 ml"}}
+<p class="hint">These values replace the fields in the approved wording. The wording “Net content: {net_quantity}” is then compared as “Net content: 250 ml”.</p>
+{{if not .D.New}}{{checkbox .D.F "active" "Active"}}{{end}}
+<div class="actions"><button type="submit">Save</button><a class="button ghost" href="{{.D.Back}}">Cancel</a></div></form>
+{{end}}

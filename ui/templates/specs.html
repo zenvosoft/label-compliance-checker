@@ -1,0 +1,8 @@
+{{define "content"}}
+<div class="page-head"><h1>Specifications</h1>{{if can $ "supervisor"}}<a class="button" href="/specs/new">Add specification</a>{{end}}</div>
+<form method="get" class="filters"><input type="search" name="q" value="{{.D.Q}}" placeholder="Product or market" aria-label="Search"><label class="check"><input type="checkbox" name="all" value="on"{{if .D.All}} checked{{end}}> Also inactive</label><button type="submit">Filter</button></form>
+<div class="table-wrap"><table><thead><tr><th>Product</th><th>Name</th><th>Market</th><th class="num">Mandatory statements</th><th>State</th></tr></thead>
+<tbody>{{range .D.Rows}}<tr><td><a href="/specs/{{.Spec.ID}}">{{.Spec.Product}}</a></td><td>{{.Spec.Name}}{{if not .Spec.Active}} {{badge "muted" "Inactive"}}{{end}}</td><td>{{.Market.Label}}</td><td class="num">{{.Mandatory}}</td><td>{{if .Problems}}{{badge "bad" (printf "%d with gaps" .Problems)}}{{else if .Mandatory}}{{badge "good" "Complete"}}{{else}}{{badge "muted" "Empty"}}{{end}}</td></tr>
+{{else}}<tr><td colspan="5" class="empty">No specifications found.</td></tr>{{end}}</tbody></table></div>
+{{pager .D.Pager}}
+{{end}}

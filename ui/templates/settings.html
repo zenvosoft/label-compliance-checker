@@ -1,0 +1,8 @@
+{{define "content"}}
+<h1>Rules</h1>
+<form method="post" class="card">{{csrf $}}{{formerror .D.F}}
+<div class="form-grid">{{input .D.F "similarity" "Changed wording from this similarity (%)" "number" "min=30" "max=99" "required"}}{{input .D.F "min_words" "Report unknown text from this many words" "number" "min=1" "max=50" "required"}}</div>
+<p class="hint">Similarity = 1 − differing words ÷ approved words. Text that is closer than the limit is reported as changed, with the differences. Otherwise the statement counts as missing.</p>
+{{checkbox .D.F "waivers" "A blocking finding may be waived with a reason and a reference"}}
+<button type="submit">Save</button></form>
+{{end}}

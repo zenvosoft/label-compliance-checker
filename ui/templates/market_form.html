@@ -1,0 +1,8 @@
+{{define "content"}}
+<h1>{{if .D.New}}Add market{{else}}Edit market{{end}}</h1>
+<form method="post" class="card">{{csrf $}}{{formerror .D.F}}
+<div class="form-grid">{{input .D.F "code" "Code" "text" "required" "maxlength=10"}}{{input .D.F "name" "Name" "text" "required" "maxlength=80"}}{{input .D.F "languages" "Languages" "text" "required" "maxlength=200"}}</div>
+<p class="hint">Language codes with commas, for example fr, nl, de. Every mandatory statement must be on the label in each of them. For different labels in one country, add a market for each, such as CH-DE.</p>
+{{if not .D.New}}{{checkbox .D.F "active" "Active"}}<p class="hint">Another language makes approved artworks of this market out of date.</p>{{end}}
+<div class="actions"><button type="submit">Save</button><a class="button ghost" href="{{.D.Back}}">Cancel</a></div></form>
+{{end}}

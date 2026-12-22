@@ -1,0 +1,22 @@
+{{define "content"}}
+{{$s := .D.Statement}}{{$sup := can $ "supervisor"}}
+<div class="page-head"><h1>{{$s.Label}}{{if not $s.Active}} {{badge "muted" "Not used"}}{{end}}</h1>{{if $sup}}<div class="actions"><a class="button" href="/statements/{{$s.ID}}/wording">Write wording</a><a class="button ghost" href="/statements/{{$s.ID}}/edit">Edit</a></div>{{end}}</div>
+<p>{{$s.Category}}. Compared: {{$s.CompareText}}.</p>
+{{if .D.Artworks}}<div class="flash caution">Approved artworks to check again because the wording or the specification changed: <ul>{{range .D.Artworks}}<li><a href="/artworks/{{.Artwork.ID}}">{{.Artwork.Code}} {{.Artwork.Name}}</a> ({{.Market.Code}})</li>{{end}}</ul></div>{{end}}
+{{if .D.Numbers}}<p class="flash caution">The numbers in the valid wording are not the same in all languages ({{.D.Numbers}}). Check whether a translation must be changed too.</p>{{end}}
+{{range .D.Wordings}}{{$w := .Wording}}
+<section class="card wording">
+<div class="page-head"><h2>{{$w.Language}}, version {{$w.No}} {{template "wstate" .}}</h2>{{if and $sup (or (eq .State "valid") (eq .State "draft"))}}<a href="/statements/{{$s.ID}}/wording?language={{$w.Language}}">{{if eq .State "draft"}}Change the draft{{else}}Write a new version{{end}}</a>{{end}}</div>
+<blockquote class="pre">{{$w.Text}}</blockquote>
+<p class="hint">Source: {{if $w.Source}}{{$w.Source}}{{else}}not entered{{end}}. Written by {{$w.WrittenBy}} on {{date $w.CreatedAt}}.{{if $w.DecidedBy}} {{if eq $w.Status "approved"}}Approved{{else}}Dropped{{end}} by {{$w.DecidedBy}} on {{date $w.DecidedAt}}{{if eq $w.Status "approved"}}, valid from {{date $w.ValidFrom}}{{end}}.{{if $w.Note}} {{$w.Note}}{{end}}{{end}}</p>
+{{if and $sup (eq .State "draft")}}<div class="decide">
+<form method="post" action="/wordings/{{$w.ID}}/approve" class="inline">{{csrf $}}<div class="field"><label for="v{{$w.ID}}">Valid from (empty: now)</label><input id="v{{$w.ID}}" type="date" name="valid_from"></div><button type="submit">Approve</button></form>
+<form method="post" action="/wordings/{{$w.ID}}/drop" class="inline">{{csrf $}}<div class="field"><label for="n{{$w.ID}}">Reason to drop</label><input id="n{{$w.ID}}" name="note" maxlength="300" required></div><button type="submit" class="ghost">Drop</button></form></div>{{end}}
+</section>
+{{else}}<p class="empty">No wording yet.</p>{{end}}
+<h2>Used in</h2>
+<div class="table-wrap"><table><thead><tr><th>Specification</th><th>Market</th></tr></thead>
+<tbody>{{range .D.Specs}}<tr><td><a href="/specs/{{.Spec.ID}}">{{.Spec.Label}}</a></td><td>{{.Market.Label}}</td></tr>
+{{else}}<tr><td colspan="2" class="empty">Not used in a specification.</td></tr>{{end}}</tbody></table></div>
+{{template "history" .D.History}}
+{{end}}

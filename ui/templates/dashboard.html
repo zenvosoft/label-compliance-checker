@@ -1,0 +1,21 @@
+{{define "content"}}
+<div class="page-head"><h1>Dashboard</h1><div class="actions">{{if can $ "operator"}}<a class="button" href="/artworks/new">Add artwork</a>{{end}}<a class="button ghost" href="/try">Quick comparison</a></div></div>
+{{if .D.Empty}}<section class="card"><h2>Start here</h2><ol>
+<li>Add the <a href="/markets">markets</a> with their languages.</li>
+<li>Enter or import the <a href="/statements">approved wording</a>. A second person approves it.</li>
+<li>Add a <a href="/specs">specification</a> for each product and market, with the statements its label needs.</li>
+<li>Add an <a href="/artworks">artwork</a> and check its text.</li></ol></section>{{end}}
+<div id="live" data-refresh="60">
+<div class="stats">
+<div class="stat{{if .D.Outdated}} bad{{end}}"><strong>{{len .D.Outdated}}</strong><span><a href="/artworks?status=outdated">Approved, check again</a></span></div>
+<div class="stat"><strong>{{len .D.Open}}</strong><span><a href="/artworks?status=open">To correct</a></span></div>
+<div class="stat{{if .D.Review}} warn{{end}}"><strong>{{len .D.Review}}</strong><span><a href="/artworks?status=review">In review</a></span></div>
+<div class="stat good"><strong>{{.D.Approved}}</strong><span>Approved and up to date</span></div>
+</div>
+{{if .D.Outdated}}<section class="card alarm"><h2>Approved labels that are out of date</h2><ul>{{range .D.Outdated}}<li><a href="/artworks/{{.Artwork.ID}}">{{.Artwork.Code}} {{.Artwork.Name}}</a> ({{.Market.Code}}): {{join .Outdated " "}}</li>{{end}}</ul></section>{{end}}
+<div class="grid two">
+<section class="card"><h2>Texts in work</h2>{{if or .D.Open .D.Review}}<table class="tight"><tbody>{{range .D.Review}}<tr><td><a href="/checks/{{.Latest.ID}}">{{.Artwork.Code}} version {{.Latest.No}}</a><br><span class="hint">{{.Artwork.Name}}, {{.Market.Code}}</span></td><td>{{template "cstatus" .Latest}}</td></tr>{{end}}{{range .D.Open}}<tr><td><a href="/checks/{{.Latest.ID}}">{{.Artwork.Code}} version {{.Latest.No}}</a><br><span class="hint">{{.Artwork.Name}}, {{.Market.Code}}</span></td><td>{{template "cstatus" .Latest}}</td></tr>{{end}}</tbody></table>{{else}}<p class="hint">Nothing is open.</p>{{end}}</section>
+<section class="card"><h2>Wording to approve</h2>{{if .D.Drafts}}<table class="tight"><tbody>{{range .D.Drafts}}<tr><td><a href="/statements/{{.Statement.ID}}">{{.Statement.Label}}</a><br><span class="hint">written by {{.Wording.WrittenBy}}</span></td><td>{{badge "info" .Wording.Language}}</td></tr>{{end}}</tbody></table>{{else}}<p class="hint">Nothing is waiting.</p>{{end}}</section>
+<section class="card"><h2>Specifications with gaps</h2>{{if .D.Specs}}<table class="tight"><tbody>{{range .D.Specs}}<tr><td><a href="/specs/{{.Spec.ID}}">{{.Spec.Label}}</a><br><span class="hint">{{.Market.Label}}</span></td><td>{{.Problems}} of {{.Mandatory}}</td></tr>{{end}}</tbody></table><p class="hint">Mandatory statements without approved wording or product data.</p>{{else}}<p class="hint">None.</p>{{end}}</section>
+</div></div>
+{{end}}

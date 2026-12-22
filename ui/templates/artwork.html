@@ -1,0 +1,11 @@
+{{define "content"}}
+{{$a := .D.Artwork}}{{$op := can $ "operator"}}
+<div class="page-head"><h1>{{$a.Code}} {{$a.Name}}{{if not $a.Active}} {{badge "muted" "Inactive"}}{{end}}</h1>{{if $op}}<div class="actions">{{if and $a.Active (ne .D.Latest.Status "review")}}<a class="button" href="/artworks/{{$a.ID}}/text">{{if .D.Latest.ID}}Check a new text{{else}}Check the text{{end}}</a>{{end}}<a class="button ghost" href="/artworks/{{$a.ID}}/edit">Edit</a></div>{{end}}</div>
+<p>Specification <a href="/specs/{{.D.Spec.ID}}">{{.D.Spec.Label}}</a> for {{.D.Market.Label}}.</p>
+{{if .D.Outdated}}<div class="flash bad"><strong>The approved text, version {{.D.Approved.No}}, is out of date.</strong><ul>{{range .D.Outdated}}<li>{{.}}</li>{{end}}</ul></div>{{end}}
+<h2>Text versions</h2>
+<div class="table-wrap"><table><thead><tr><th>Version</th><th>Entered</th><th>Change</th><th class="num">Findings</th><th>Status</th><th>Decided</th></tr></thead>
+<tbody>{{range .D.Checks}}<tr><td><a href="/checks/{{.ID}}">Version {{.No}}</a></td><td>{{date .CreatedAt}}, {{.CreatedBy}}</td><td>{{if .Change}}{{.Change}}{{else}}–{{end}}</td><td class="num">{{index $.D.Counts .ID}}</td><td>{{template "cstatus" .}}</td><td>{{if .DecidedBy}}{{date .DecidedAt}}, {{.DecidedBy}}{{else}}–{{end}}</td></tr>
+{{else}}<tr><td colspan="6" class="empty">No text yet.</td></tr>{{end}}</tbody></table></div>
+{{template "history" .D.History}}
+{{end}}

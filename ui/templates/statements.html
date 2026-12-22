@@ -1,0 +1,8 @@
+{{define "content"}}
+<div class="page-head"><h1>Approved wording</h1><div class="actions">{{if can $ "supervisor"}}<a class="button" href="/statements/new">Add statement</a><a class="button ghost" href="/statements/import">Import</a>{{end}}<a class="button ghost" href="/statements.csv">CSV</a></div></div>
+<form method="get" class="filters"><input type="search" name="q" value="{{.D.Q}}" placeholder="Code, title or wording" aria-label="Search"><select name="category" aria-label="Category"><option value="">All categories</option>{{range .D.Categories}}<option{{if eq . $.D.Category}} selected{{end}}>{{.}}</option>{{end}}</select><label class="check"><input type="checkbox" name="all" value="on"{{if .D.All}} checked{{end}}> Also unused</label><button type="submit">Filter</button></form>
+<div class="table-wrap"><table><thead><tr><th>Code</th><th>Title</th><th>Category</th><th>Compared</th><th>Valid in</th><th>Drafts</th></tr></thead>
+<tbody>{{range .D.Rows}}<tr><td><a href="/statements/{{.Statement.ID}}">{{.Statement.Code}}</a></td><td>{{.Statement.Title}}{{if not .Statement.Active}} {{badge "muted" "Not used"}}{{end}}</td><td>{{.Statement.Category}}</td><td>{{.Statement.CompareText}}</td><td>{{if .Languages}}{{join .Languages ", "}}{{else}}none{{end}}</td><td>{{if .Drafts}}{{badge "warn" (printf "%d" .Drafts)}}{{end}}</td></tr>
+{{else}}<tr><td colspan="6" class="empty">No statements found.</td></tr>{{end}}</tbody></table></div>
+{{pager .D.Pager}}
+{{end}}

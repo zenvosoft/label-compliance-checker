@@ -1,0 +1,11 @@
+{{define "content"}}
+{{$a := .D.V.Artwork}}
+<h1>Check a text of {{$a.Code}}</h1>
+<p>{{$a.Name}}, specification {{.D.V.Spec.Label}}, {{.D.V.Market.Label}}.</p>
+<form method="post" enctype="multipart/form-data" class="card">{{csrf $}}{{formerror .D.F}}
+{{textarea .D.F "text" "All text of the artwork" "class=huge"}}
+<div class="field"><label for="f-file">Or a text file or Word document</label><input id="f-file" type="file" name="file" accept=".txt,.docx,text/plain"></div>
+<p class="hint">Copy the text from the print file (PDF), not from the manuscript. Otherwise mistakes of the typesetting are not found. The file is read only when the text box is empty. Text that was turned into outlines or pictures cannot be copied: read it with your eyes, or type it as printed.</p>
+{{input .D.F "change" "What changed since the last version" "text" "maxlength=300"}}
+<div class="actions"><button type="submit">Compare</button><a class="button ghost" href="/artworks/{{$a.ID}}">Cancel</a></div></form>
+{{end}}

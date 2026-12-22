@@ -1,0 +1,9 @@
+{{define "content"}}
+<h1>{{if .D.New}}Add forbidden phrase{{else}}Edit forbidden phrase{{end}}</h1>
+<form method="post" class="card">{{csrf $}}{{formerror .D.F}}
+<div class="form-grid">{{input .D.F "text" "Phrase" "text" "required" "maxlength=200"}}{{input .D.F "reason" "Reason" "text" "required" "maxlength=300"}}{{choose .D.F "market_id" "Market (empty: all markets)" .D.Options}}</div>
+<p class="hint">Upper and lower case and punctuation do not count. A star at the end of a word stands for any ending: cure* finds cures and cured.</p>
+{{checkbox .D.F "block" "Blocks the label. Without it, the finding can be accepted with a reason."}}
+{{if not .D.New}}{{checkbox .D.F "active" "In use"}}{{end}}
+<div class="actions"><button type="submit">Save</button><a class="button ghost" href="{{.D.Back}}">Cancel</a></div></form>
+{{end}}

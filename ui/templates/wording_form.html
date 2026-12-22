@@ -1,0 +1,9 @@
+{{define "content"}}
+<h1>Write wording</h1><p>{{.D.Title}}</p>
+<form method="post" class="card">{{csrf $}}{{formerror .D.F}}
+<div class="form-grid">{{input .D.F "language" "Language" "text" "required" "maxlength=8"}}{{input .D.F "source" "Source" "text" "maxlength=200"}}</div>
+{{textarea .D.F "text" "Wording" "required" "class=big"}}
+<p class="hint">The source is where the text is prescribed or was agreed, for example a regulation, a registration document or a customer specification. It is needed for the approval.</p>
+<p class="hint">Fields: <code>{number}</code> is any one number, <code>{any}</code> is any text, for example a lot code. Other names, such as <code>{net_quantity}</code>, are filled in from the specification of each product.</p>
+<div class="actions"><button type="submit">Save draft</button><a class="button ghost" href="{{.D.Back}}">Cancel</a></div></form>
+{{end}}

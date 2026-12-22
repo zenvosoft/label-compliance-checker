@@ -1,0 +1,7 @@
+{{define "content"}}
+<div class="page-head"><h1>Markets</h1>{{if can $ "supervisor"}}<a class="button" href="/markets/new">Add market</a>{{end}}</div>
+<div class="table-wrap"><table><thead><tr><th>Code</th><th>Name</th><th>Languages on the label</th><th></th></tr></thead>
+<tbody>{{range .D.Rows}}<tr><td>{{.Code}}</td><td>{{.Name}}{{if not .Active}} {{badge "muted" "Inactive"}}{{end}}</td><td>{{join .Languages ", "}}</td><td>{{if can $ "supervisor"}}<a href="/markets/{{.ID}}/edit">Edit</a>{{end}}</td></tr>
+{{else}}<tr><td colspan="4" class="empty">No markets yet.</td></tr>{{end}}</tbody></table></div>
+{{pager .D.Pager}}
+{{end}}

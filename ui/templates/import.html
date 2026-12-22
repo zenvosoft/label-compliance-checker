@@ -1,0 +1,9 @@
+{{define "content"}}
+<h1>Import wording</h1>
+<form method="post" enctype="multipart/form-data" class="card">{{csrf $}}{{formerror .D.F}}
+<div class="field"><label for="f-file">CSV file</label><input id="f-file" type="file" name="file" accept=".csv,text/csv"></div>
+{{textarea .D.F "text" "Or paste the text" "class=big"}}
+<p class="hint">First line: <code class="wrap">{{join .D.Columns ","}}</code></p>
+<p class="hint">One record for each language. compare is words or exact. A new code adds a statement; for an existing code only the wording is read. Every text becomes a draft that another person approves. If one record is wrong, nothing is imported.</p>
+<div class="actions"><button type="submit">Import</button><a class="button ghost" href="/statements">Cancel</a></div></form>
+{{end}}

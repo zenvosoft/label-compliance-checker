@@ -1,0 +1,19 @@
+{{define "cstatus"}}{{if eq .Status "approved"}}{{badge "good" .StatusText}}{{else if eq .Status "review"}}{{badge "warn" .StatusText}}{{else if eq .Status "open"}}{{badge "info" .StatusText}}{{else if eq .Status "withdrawn"}}{{badge "bad" .StatusText}}{{else}}{{badge "muted" .StatusText}}{{end}}{{end}}
+
+{{define "wstate"}}{{if eq .State "valid"}}{{badge "good" "Valid"}}{{else if eq .State "draft"}}{{badge "warn" "Draft"}}{{else if eq .State "future"}}{{badge "info" "Approved, not started"}}{{else if eq .State "earlier"}}{{badge "muted" "Earlier version"}}{{else}}{{badge "muted" "Dropped"}}{{end}}{{end}}
+
+{{define "kind"}}{{if .Block}}{{badge "bad" .KindText}}{{else}}{{badge "warn" .KindText}}{{end}}{{end}}
+
+{{define "marked"}}<div class="label-text">{{range .}}{{if .Kind}}<mark class="m-{{.Kind}}">{{.Text}}</mark>{{else}}{{.Text}}{{end}}{{end}}</div>
+<p class="legend"><mark class="m-ok">approved wording</mark> <mark class="m-changed">differs from the approved wording</mark> <mark class="m-forbidden">forbidden phrase</mark> <mark class="m-unknown">text without approval</mark></p>{{end}}
+
+{{define "diff"}}{{if .Parts}}<p class="diff">{{range .Parts}}{{if eq .Kind "missing"}}<del>{{.Text}}</del>{{else if eq .Kind "added"}}<ins>{{.Text}}</ins>{{else}}{{.Text}}{{end}} {{end}}</p>
+<p class="hint"><del>only in the approved text</del> <ins>only on the label</ins> · {{.Similarity}} % similar</p>{{else if eq .Kind "forbidden"}}<p class="diff">… {{.Found}} …</p><p class="hint">Phrase: {{.Expected}}</p>{{else if .Found}}<p class="diff">{{.Found}}</p>{{else if .Expected}}<p class="diff">{{.Expected}}</p>{{end}}{{if .Advice}}<p class="hint">{{.Advice}}</p>{{end}}{{end}}
+
+{{define "history"}}
+<details class="card"><summary>History ({{len .}})</summary>
+<div class="table-wrap plain"><table>
+<thead><tr><th>When</th><th>Who</th><th>Action</th><th>Detail</th></tr></thead>
+<tbody>{{range .}}<tr><td>{{datetime .CreatedAt}}</td><td>{{.Actor}}</td><td>{{.Action}}</td><td>{{.Detail}}</td></tr>
+{{else}}<tr><td colspan="4" class="empty">No history.</td></tr>{{end}}</tbody></table></div></details>
+{{end}}

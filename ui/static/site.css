@@ -1,0 +1,47 @@
+/* Styles specific to label texts. */
+summary{cursor:pointer;font-weight:600}
+details[open]>summary{margin-bottom:.75rem}
+h1{overflow-wrap:anywhere}
+.page-head h2,.page-head h3{margin:0}
+.pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.plain{border:0;margin:0}
+.tight td{padding:.45rem .25rem}
+.tight:not(.texts) td:last-child{text-align:right}
+.texts td:first-child{width:4rem;vertical-align:top}
+.alarm{border-left:6px solid var(--bad)}
+.alarm ul,.flash ul{margin:.25rem 0 0;padding-left:1.25rem}
+.flash.caution{background:var(--warn-bg);color:var(--warn)}
+.flash.bad{background:var(--bad-bg);color:var(--bad)}
+.filters .check{margin:0;padding:.5rem 0}
+td.num{white-space:nowrap}
+textarea.big{min-height:9rem}
+textarea.huge{min-height:18rem}
+blockquote{margin:0 0 .75rem;padding:.6rem .9rem;border-left:3px solid var(--accent);background:var(--bg)}
+.decide{display:flex;flex-wrap:wrap;gap:1rem 2rem}
+.label-text{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.9;padding:1rem;border:1px solid var(--line);border-radius:8px;background:#fff}
+mark{color:inherit;border-radius:3px;padding:.1rem 0;background:none;border-bottom:3px solid transparent}
+.m-ok{background:var(--good-bg);border-color:#86c79c}
+.m-changed{background:var(--warn-bg);border-color:#d9a514}
+.m-forbidden{background:var(--bad-bg);border-color:var(--bad);font-weight:600}
+.m-unknown{background:#e8ecf0;border-bottom-style:dashed;border-color:#5b6774}
+.legend{display:flex;flex-wrap:wrap;gap:.5rem 1rem;font-size:.88rem;margin:.75rem 0 0}
+.legend mark{padding:.1rem .4rem}
+.finding p{margin:.35rem 0}
+div.finding{border-top:1px solid var(--line);padding:.75rem 0}
+.diff{font-size:1.05rem;line-height:1.7;overflow-wrap:anywhere;white-space:pre-wrap}
+del{background:var(--bad-bg);color:var(--bad);padding:0 .2rem;border-radius:3px}
+ins{background:var(--good-bg);color:var(--good);padding:0 .2rem;border-radius:3px;text-decoration:underline}
+.accept{margin-top:.75rem}
+.accept .field{flex:1 1 12rem}
+.stack form{flex-wrap:nowrap}
+.stack input:not([type=hidden]){width:8rem}
+.stack select{width:auto}
+code.wrap{word-break:break-all}
+@media (max-width:700px){
+.stack,.stack tbody,.stack tr,.stack td{display:block}
+.stack thead{display:none}
+.stack tr{border-bottom:1px solid var(--line);padding:.6rem .9rem}
+.stack td{border:0;padding:.15rem 0}
+.stack form{flex-wrap:wrap}
+}
+@media print{.no-print,.accept,details:not([open]){display:none!important}}

@@ -1,0 +1,8 @@
+{{define "content"}}
+<div class="page-head"><h1>Artworks</h1><div class="actions">{{if can $ "operator"}}<a class="button" href="/artworks/new">Add artwork</a>{{end}}<a class="button ghost" href="/artworks.csv">CSV</a></div></div>
+<form method="get" class="filters"><input type="search" name="q" value="{{.D.Q}}" placeholder="Artwork, product or market" aria-label="Search"><select name="status" aria-label="Status"><option value="">All</option>{{range .D.States}}<option value="{{.Value}}"{{if eq .Value $.D.Status}} selected{{end}}>{{.Label}}</option>{{end}}</select><button type="submit">Filter</button></form>
+<div class="table-wrap"><table><thead><tr><th>Artwork</th><th>Name</th><th>Product</th><th>Market</th><th>Newest text</th><th>Approved text</th></tr></thead>
+<tbody>{{range .D.Rows}}<tr><td><a href="/artworks/{{.Artwork.ID}}">{{.Artwork.Code}}</a></td><td>{{.Artwork.Name}}{{if not .Artwork.Active}} {{badge "muted" "Inactive"}}{{end}}</td><td>{{.Spec.Label}}</td><td>{{.Market.Code}}</td><td>{{if .Latest.ID}}<a href="/checks/{{.Latest.ID}}">Version {{.Latest.No}}</a> {{template "cstatus" .Latest}}{{else}}–{{end}}</td><td>{{if .Approved.ID}}<a href="/checks/{{.Approved.ID}}">Version {{.Approved.No}}</a>{{if .Outdated}} {{badge "bad" "Check again"}}{{end}}{{else}}none{{end}}</td></tr>
+{{else}}<tr><td colspan="6" class="empty">No artworks found.</td></tr>{{end}}</tbody></table></div>
+{{pager .D.Pager}}
+{{end}}

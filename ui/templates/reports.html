@@ -1,0 +1,15 @@
+{{define "content"}}
+<div class="page-head"><h1>Reports</h1>{{if .D.F.OK}}<a class="button ghost" href="/reports.csv?from={{.D.F.Get "from"}}&amp;to={{.D.F.Get "to"}}">Findings as CSV</a>{{end}}</div>
+<form method="get" class="filters">{{input .D.F "from" "From" "date" "required"}}{{input .D.F "to" "To, included" "date" "required"}}<button type="submit">Show</button></form>
+{{if .D.F.OK}}
+<div class="stats">
+<div class="stat"><strong>{{.D.R.Texts}}</strong><span>Texts compared</span></div>
+<div class="stat"><strong>{{if .D.R.New}}{{pct .D.R.CleanShare}}{{else}}–{{end}}</strong><span>First texts without a blocking finding ({{.D.R.Clean}} of {{.D.R.New}})</span></div>
+<div class="stat"><strong>{{.D.R.Approved}}</strong><span>Approvals</span></div>
+<div class="stat"><strong>{{if .D.R.Approved}}{{num .D.R.Rounds}}{{else}}–{{end}}</strong><span>Versions per approval</span></div>
+</div>
+<div class="grid two"><section class="card"><h2>Findings by kind</h2>{{bars .D.Kinds}}</section>
+<section class="card"><h2>Statements with most findings</h2>{{bars .D.Statements}}</section></div>
+<p class="hint">Texts and findings count on the day the text was entered, approvals on the day of the decision. First texts are version 1 of an artwork, at their first comparison. Versions per approval = versions since the approval before ÷ approvals.</p>
+{{else}}{{formerror .D.F}}{{end}}
+{{end}}

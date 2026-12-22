@@ -1,0 +1,20 @@
+{{define "content"}}
+{{$v := .D.V}}{{$x := $v.Spec}}{{$sup := can $ "supervisor"}}
+<div class="page-head"><h1>{{$x.Label}}{{if not $x.Active}} {{badge "muted" "Inactive"}}{{end}}</h1><div class="actions"><a class="button ghost" href="/try?spec={{$x.ID}}">Compare a text</a>{{if $sup}}<a class="button ghost" href="/specs/{{$x.ID}}/edit">Edit</a>{{end}}</div></div>
+<p>Label for {{$v.Market.Label}} in {{join $v.Market.Languages ", "}}.</p>
+{{if $v.Problems}}<p class="flash bad">Mandatory statements that cannot be compared: {{$v.Problems}}. A label cannot pass until this is solved.</p>{{end}}
+<h2>Statements on the label</h2>
+{{range $v.Requirements}}<section class="card wording">
+<div class="page-head"><h3><a href="/statements/{{.Statement.ID}}">{{.Statement.Label}}</a> {{if .Requirement.Mandatory}}{{badge "info" "Mandatory"}}{{else}}{{badge "muted" "Optional"}}{{end}}</h3>{{if $sup}}<div class="actions"><form method="post" action="/specs/{{$x.ID}}/statement">{{csrf $}}<input type="hidden" name="statement_id" value="{{.Statement.ID}}"><input type="hidden" name="need" value="{{if .Requirement.Mandatory}}optional{{else}}mandatory{{end}}"><button type="submit" class="ghost">Make {{if .Requirement.Mandatory}}optional{{else}}mandatory{{end}}</button></form><form method="post" action="/requirements/{{.Requirement.ID}}/delete">{{csrf $}}<button type="submit" class="ghost">Remove</button></form></div>{{end}}</div>
+<table class="tight texts"><tbody>{{range .Cells}}<tr><td>{{badge "muted" .Language}}</td><td>{{if .Text}}<span class="pre">{{.Text}}</span> <span class="hint">version {{.No}}</span>{{end}}{{if .Problem}} {{badge "bad" .Problem}}{{end}}</td></tr>{{end}}</tbody></table></section>
+{{else}}<p class="empty">No statements yet. Without them every label passes the comparison of approved wording.</p>{{end}}
+{{if $sup}}<form method="post" action="/specs/{{$x.ID}}/statement" class="card inline">{{csrf $}}<div class="field"><label for="st">Add a statement</label><select id="st" name="statement_id" required><option value="">Choose…</option>{{range .D.Free}}<option value="{{.Value}}">{{.Label}}</option>{{end}}</select></div><div class="field"><label for="need">Need</label><select id="need" name="need"><option value="mandatory">Mandatory</option><option value="optional">Optional</option></select></div><button type="submit">Add</button></form>{{end}}
+<div class="grid two">
+<section class="card"><h2>Product data</h2>{{if $v.FieldText}}<p class="pre">{{$v.FieldText}}</p>{{else}}<p class="hint">None.</p>{{end}}</section>
+<section class="card"><h2>Artworks</h2>{{range $v.Artworks}}<p><a href="/artworks/{{.ID}}">{{.Code}} {{.Name}}</a></p>{{else}}<p class="hint">None yet.</p>{{end}}{{if and (can $ "operator") $x.Active}}<a class="button ghost" href="/artworks/new?spec={{$x.ID}}">Add artwork</a>{{end}}</section></div>
+<div class="page-head"><h2>Visual points</h2>{{if $sup}}<a class="button ghost" href="/specs/{{$x.ID}}/visual">Add visual point</a>{{end}}</div>
+<div class="table-wrap"><table><thead><tr><th>Point</th><th>Requirement</th><th></th></tr></thead>
+<tbody>{{range $v.Visuals}}<tr><td>{{.Name}}{{if not .Active}} {{badge "muted" "Not used"}}{{end}}</td><td>{{.Requirement}}</td><td>{{if $sup}}<a href="/visuals/{{.ID}}/edit">Edit</a>{{end}}</td></tr>
+{{else}}<tr><td colspan="3" class="empty">For what a text comparison cannot see: letter height, symbols, colours, position.</td></tr>{{end}}</tbody></table></div>
+{{template "history" $v.History}}
+{{end}}
